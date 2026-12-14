@@ -124,7 +124,7 @@ const RULES: readonly KnownModelRule[] = [
   },
   {
     family: 'gpt-6 astra',
-    matches: id => id === 'gpt-6' || id === 'gpt-6-astra' || id === 'gpt-6.1-sol',
+    matches: id => id === 'gpt-6' || id === 'gpt-6-astra' || id === 'gpt-6.1-sol' || id === 'gpt-6.2-astra' || id === 'gpt-6.2-sol',
     facts: { reasoningEfforts: GPT_STRICT_EFFORTS },
   },
   {
