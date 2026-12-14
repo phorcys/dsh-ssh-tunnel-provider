@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.3.0
+
+- Support DSH `0.3.0-rc.1` (and the `0.3.x` line): move `engines.dsh` and
+  every `@deepseek-ai/dsh*` peer to `^0.3.0-rc.1`, follow the pi-ai catalog to
+  `1.10.0`, and declare the `@deepseek-ai/dsh-fs` type peer the host half
+  already imports.
+- Match the DSH runtime floor: `engines.node` is now
+  `^24.22.3 || >=26.13.1`, the same range DSH `0.3.0-rc.1` requires.
+- Add GPT-6.2 Astra / 6.2 Sol to the GPT-6 family reasoning table.
+
 ## 0.2.4
 
 - Support DSH `0.2.3-alpha.2`: replace the removed `assertUsableApiKey` helper

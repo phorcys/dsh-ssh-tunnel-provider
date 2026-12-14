@@ -12,16 +12,16 @@ DSH  ──►  127.0.0.1:<ephemeral>  ──ssh2──►  NAS 127.0.0.1:8080  
 
 The route is a normal `LlmAdapter`: model selection, tools, images, replay, reasoning effort, token accounting, and retries behave the same as any other DSH provider. The OpenAI and Anthropic wire conversions are reused from the public `@deepseek-ai/dsh-llm-pi-ai` adapter.
 
-Verified with DSH 0.2.3-alpha.2 against a live sub2api deployment: discovery, streaming, all three wire protocols, and image input round-tripped through the tunnel. The automated suite uses an in-process `ssh2` server, so it needs no NAS credentials and no system `ssh`.
+Verified on DSH `0.3.0-rc.1` with a live sub2api deployment: the provider loads, lists models over the SSH tunnel, and answers a prompt through the `openai-responses` route. The earlier `0.2.x` live run also covered the other two wire protocols and image input. The automated suite uses an in-process `ssh2` server, so it needs no NAS credentials and no system `ssh`.
 
 ## Project status
 
-`0.2.x` is a beta plugin. The transport, credential handling, discovery, settings card, and all three protocols are covered by the test suite and have been exercised against a live deployment. Interfaces may still change before `1.0`.
+`0.3.x` is a beta plugin. The transport, credential handling, discovery, settings card, and all three protocols are covered by the test suite and have been exercised against a live deployment. Interfaces may still change before `1.0`.
 
 ## Requirements
 
-- DeepSeek Harness `0.2.3-alpha.2` or a compatible build
-- Node.js `^22.19.0` or `>=24.0.0`
+- DeepSeek Harness `0.3.0-rc.1` or a compatible build
+- Node.js `^24.22.3` or `>=26.13.1`
 - A Web profile for the settings card; the model route works without it
 - An SSH account that can reach sub2api's loopback listener
 
@@ -55,7 +55,7 @@ Or pack it and install the tarball:
 
 ```sh
 npm pack
-dsh plugin --profile web add ./dsh-llm-ssh-tunnel-0.2.4.tgz
+dsh plugin --profile web add ./dsh-llm-ssh-tunnel-0.3.0.tgz
 ```
 
 The package ships a built `lib/`, including the browser bundle. Restart or refresh the Web UI after installing.
@@ -301,7 +301,7 @@ Use a normal path such as `C:\Users\me\.ssh\id_ed25519`. `agent: true` tries Pag
 The browser half is loaded only in the Web profile. Confirm the package is installed in the profile, restart `dsh web`, and check **Settings → Plugins**. The host provider works without the card; only the UI is absent.
 
 **`dsh` is an older build than the plugin**
-This package targets DSH `0.2.3-alpha.2`; an older CLI such as `0.2.1-rc.2` can make the profile compose but skip the plugin at boot. Check `command -v dsh` and `dsh --version`, then update or repoint the global CLI and restart the Web process. The running process keeps the version it was started with.
+This package targets DSH `0.3.0-rc.1`; an older CLI such as `0.2.3-alpha.2` can make the profile compose but skip the plugin at boot. Check `command -v dsh` and `dsh --version`, then update or repoint the global CLI and restart the Web process. The running process keeps the version it was started with.
 
 **A model shows 262k context, short output, or no image support**
 That model fell through to the route defaults, because sub2api publishes no capacities. Check the DSH log line `model facts — … from built-in families` and the `N model(s) use route defaults` warning; declare the model under `models` with `contextWindow`, `maxTokens`, and `input`. Families listed in the built-in table are already handled.
